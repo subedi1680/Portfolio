@@ -1,67 +1,45 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { Button, Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material'
 import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { github, projects } from './content'
 import ProjectPreview from './ProjectPreviews'
 
-function ProjectLinks({ project }) {
-  return (
-    <>
-      <a className="link" href={`${github}/${project.name}`} target="_blank" rel="noopener noreferrer"
-        aria-label={`${project.name} on GitHub`}>GitHub <ArrowUpRight /></a>
-      {project.site && <a className="link" href={project.site} target="_blank" rel="noopener noreferrer">
-        Visit site <ArrowUpRight />
-      </a>}
-    </>
-  )
+function Links({ project }) {
+  return <>
+    {project.site && <Button variant="outlined" href={project.site} target="_blank" rel="noreferrer"
+      aria-label={`Visit ${project.name} site`} endIcon={<ArrowUpRight />}>Visit site</Button>}
+    <Button href={`${github}/${project.name}`} target="_blank" rel="noreferrer"
+      aria-label={`${project.name} on GitHub`} endIcon={<ArrowUpRight />}>GitHub</Button>
+  </>
 }
 
 export default function Projects() {
-  const [index, setIndex] = useState(0)
-  const project = projects[index]
-  const dialog = useRef(null)
-
-  function viewProject(i) {
-    setIndex(i)
-    if (!dialog.current.open) dialog.current.showModal()
-    dialog.current.scrollTop = 0
-  }
-
-  return (
-    <section id="projects">
-      <div className="projects-heading">
-        <h2>Selected projects</h2>
-        <p>Interactive previews use sample data.</p>
-      </div>
-      {projects.map((item, i) => (
-        <article key={item.name}>
-          <div className="project-info">
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
-            <p className="stack">{item.stack.join(' · ')}</p>
-            <div className="project-links">
-              <button className="link" aria-haspopup="dialog" aria-label={`Details about ${item.name}`}
-                onClick={() => viewProject(i)}>Details <ArrowRight /></button>
-              <ProjectLinks project={item} />
-            </div>
-          </div>
-          <ProjectPreview name={item.name} />
-        </article>
-      ))}
-      <dialog ref={dialog} aria-labelledby="project-name" onClick={event => {
-        if (event.target === dialog.current) dialog.current.close()
-      }}>
-        <div className="detail">
-          <button className="icon-button close" aria-label="Close project" onClick={() => dialog.current.close()}><X /></button>
-          <h2 id="project-name" aria-live="polite">{project.name}</h2>
+  const [selected, select] = useState(projects[0])
+  const [open, setOpen] = useState(false)
+  return <section className="wrap" id="projects">
+    <h2>Selected projects</h2>
+    <p>Try the previews here or visit the guest sites. The demos use sample data and may take a minute to start.</p>
+    <div className="grid">
+      {projects.map(project => <article className="work" key={project.name}>
+        <ProjectPreview name={project.name} />
+        <div className="summary">
+          <h3>{project.name}</h3>
           <p>{project.description}</p>
-          <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
-          <p className="stack">{project.stack.join(' · ')}</p>
-          <div className="actions">
-            <ProjectLinks project={project} />
-            <button className="link" onClick={() => viewProject((index + 1) % projects.length)}>Next project <ArrowRight /></button>
-          </div>
+          <button className="details" onClick={() => {select(project); setOpen(true)}} aria-haspopup="dialog"
+            aria-label={`Details about ${project.name}`}>Project details <ArrowRight size={17} /></button>
+          <div className="actions"><Links project={project} /></div>
         </div>
-      </dialog>
-    </section>
-  )
+      </article>)}
+    </div>
+    <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="detail-title" maxWidth="sm" fullWidth>
+      <DialogTitle id="detail-title">{selected.name}
+        <IconButton aria-label="Close project" onClick={() => setOpen(false)}><X /></IconButton>
+      </DialogTitle>
+      <DialogContent className="detail">
+        <strong>{selected.stack.join(' · ')}</strong>
+        <ul>{selected.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+        <div className="actions"><Links project={selected} /></div>
+      </DialogContent>
+    </Dialog>
+  </section>
 }

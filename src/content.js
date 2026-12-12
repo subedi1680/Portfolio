@@ -16,7 +16,7 @@ export const projects = [
   },
   {
     name: 'CHAUTARI',
-    site: 'https://chautari-frontend.vercel.app/',
+    site: 'https://chautarii.vercel.app/',
     description: 'A community space inspired by Nepal’s traditional gathering places, where people share posts and join discussions by topic.',
     stack: ['React', 'Node.js', 'MongoDB', 'Socket.IO'],
     features: [
@@ -27,6 +27,7 @@ export const projects = [
   },
   {
     name: 'eMATADAN',
+    site: 'https://ematadan.onrender.com/',
     description: 'An online voting app that takes an election from voter registration and candidate selection to the final count.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     features: [
