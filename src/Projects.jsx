@@ -18,7 +18,7 @@ export default function Projects() {
   const [open, setOpen] = useState(false)
   return <section className="wrap" id="projects">
     <h2>Selected projects</h2>
-    <p>Try the previews here or visit the guest sites. The demos use sample data and may take a minute to start.</p>
+    <p>Try the previews or open a guest site. Each demo uses fictional data and may take a minute to start.</p>
     <div className="grid">
       {projects.map(project => <article className="work" key={project.name}>
         <ProjectPreview name={project.name} />

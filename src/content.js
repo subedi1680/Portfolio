@@ -6,6 +6,7 @@ export const resume = '/Rajan-Subedi-cv.pdf'
 export const projects = [
   {
     name: 'JobBridge',
+    site: 'https://jobbridge-rajan.vercel.app/',
     description: 'A job board where candidates can save openings, apply with a CV, and follow each application through the hiring process.',
     stack: ['React', 'Express', 'MongoDB', 'Redis'],
     features: [
