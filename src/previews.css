@@ -1,0 +1,65 @@
+.demo {
+  --surface: #fff;
+  --text: #222933;
+  --quiet: #5a6470;
+  --rule: #e9eaec;
+  display: grid;
+  place-items: center;
+  padding: 26px clamp(14px, 2vw, 30px);
+  border-radius: 14px;
+  min-height: 252px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--tint);
+}
+.jobs { --accent: #355e86; --tint: #e0eaf2; }
+.discussion { --accent: #605187; --tint: #ece7f4; }
+.ballot { --accent: #845335; --tint: #f3e6da; }
+[data-theme="dark"] .demo {
+  --surface: #292a28;
+  --text: #f5f3eb;
+  --quiet: #cccdc8;
+  --rule: #424342;
+  background: color-mix(in srgb, var(--accent) 25%, var(--surface));
+}
+.demo-card {
+  border-radius: 12px;
+  padding: 18px 20px 12px;
+  width: min(100%, 284px);
+  background: var(--surface);
+  box-shadow: 0 2px 4px #1f293407, 0 8px 24px #1f29340d;
+}
+.demo-row, .demo-controls, .demo button, .demo label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo button { justify-content: center; min-width: 34px; min-height: 34px; border-radius: 6px; color: var(--quiet); }
+.demo button:hover:not(:disabled) { background: var(--rule); color: var(--text); }
+.demo strong { font-weight: 610; }
+.demo-row > :last-child { margin-left: auto; color: var(--quiet); }
+.demo-controls { border-top: 1px solid var(--rule); padding-top: 8px; color: var(--quiet); }
+.demo-controls span { margin-right: auto; }
+.initials, .company { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; }
+.company { background: var(--accent); color: white; }
+.vacancy { margin: 13px 0 16px; color: var(--quiet); }
+.vacancy strong { display: block; color: var(--text); font-size: 17px; letter-spacing: -.03em; }
+.jobs button[aria-pressed="true"] { color: #518cc5; }
+.initials { border-radius: 50%; background: var(--tint); color: var(--accent); font-size: 12px; font-weight: 600; }
+.question { font-size: 15px; margin: 14px 0; }
+.discussion .demo-controls { gap: 20px; }
+.discussion button[aria-pressed="true"] { color: #c45260; }
+.replies { border-top: 1px solid var(--rule); padding-top: 8px; }
+.replies div { padding-block: 4px; }
+.ballot .demo-card { padding-bottom: 18px; }
+.ballot .demo-card > strong { font-size: 16px; display: block; margin-bottom: 8px; }
+.ballot label { cursor: pointer; min-height: 32px; }
+.ballot input, .counts progress { margin: 0; accent-color: var(--accent); }
+.ballot button { margin-top: 12px; background: var(--accent); color: white; width: 100%; font-weight: 500; }
+.ballot button:disabled { cursor: default; background: var(--rule); color: var(--quiet); }
+.counts > div { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.counts progress { width: 100%; height: 8px; margin: 3px 0; }
+@media (max-width: 760px) {
+  .demo-card { padding-inline: 14px; }
+}
