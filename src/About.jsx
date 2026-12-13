@@ -21,15 +21,21 @@ const skills = [
   ]],
 ]
 
-const milestones = [
-  [BriefcaseBusiness, 'Sep 2023 – Jun 2026', 'IELTS Invigilator · Part-time', 'IDP Education Nepal',
-    'I checked candidate identities and test materials and supervised IELTS sessions in Pokhara.'],
-  [GraduationCap, 'Mar 2021 – Mar 2026', 'Bachelor’s in Computer Engineering', 'Gandaki College of Engineering and Science',
-    'I studied computer engineering in Pokhara and worked with my team to build CHAUTARI, a portal for community discussions.'],
-  [BookOpen, '2026', 'Django Full Stack Course', 'Code for Change Pokhara',
-    'I built database models, login flows, and forms with server-side validation.'],
-  [BookOpen, '2025', '10-day React workshop', 'ITSNP, Skill Shikhsya & YCA',
-    'I built small apps with reusable components and practiced managing form input with React hooks.'],
+const background = [
+  ['Experience', BriefcaseBusiness, [
+    ['Sep 2023 – Jun 2026', 'IELTS Invigilator · Part-time', 'IDP Education Nepal',
+      'I checked candidate identities and test materials and supervised IELTS sessions in Pokhara.'],
+  ]],
+  ['Education', GraduationCap, [
+    ['Mar 2021 – Mar 2026', 'Bachelor’s in Computer Engineering', 'Gandaki College of Engineering and Science',
+      'I studied computer engineering in Pokhara and worked with my team to build CHAUTARI, a portal for community discussions.'],
+  ]],
+  ['Training', BookOpen, [
+    ['2026', 'Django Full Stack Course', 'Code for Change Pokhara',
+      'I built database models, login flows, and forms with server-side validation.'],
+    ['2025', '10-day React workshop', 'ITSNP, Skill Shikhsya & YCA',
+      'I built small apps with reusable components and practiced managing form input with React hooks.'],
+  ]],
 ]
 
 export default function About() {
@@ -47,15 +53,23 @@ export default function About() {
         </article>)}
       </div>
     </section>
-    <section className="wrap" id="experience">
-      <h2>Experience & education</h2>
-      <ol className="timeline">
-        {milestones.map(([Icon, period, title, place, detail]) => <li key={title}>
-          <span className="period">{period}</span>
-          <span className="milestone">{createElement(Icon, { size: 20, 'aria-hidden': true })}</span>
-          <div><h3>{title}</h3><strong>{place}</strong><p>{detail}</p></div>
-        </li>)}
-      </ol>
-    </section>
+    <div className="wrap" id="experience">
+      {background.map(([heading, Icon, entries]) => (
+        <section key={heading} aria-labelledby={heading + "-title"}>
+          <h2 id={heading + "-title"}>
+            <span className="milestone">{createElement(Icon, { size: 22, 'aria-hidden': true })}</span>
+            {heading}
+          </h2>
+          <ol className="timeline">
+            {entries.map(([period, title, place, detail]) => <li key={title}>
+              <span className="period">{period}</span>
+              <h3>{title}</h3>
+              <strong>{place}</strong>
+              <p>{detail}</p>
+            </li>)}
+          </ol>
+        </section>
+      ))}
+    </div>
   </>
 }
