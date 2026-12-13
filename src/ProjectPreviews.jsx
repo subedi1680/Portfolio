@@ -1,128 +1,80 @@
-import { useState } from 'react'
-import { Bookmark, Check, ChevronLeft, ChevronRight, Heart, Layers, MessageCircle, RotateCcw } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Button, Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X, ZoomIn } from 'lucide-react'
 import './previews.css'
 
-const jobs = [
-  { role: 'Frontend Developer', company: 'Phewa Studio', location: 'Pokhara', type: 'Full-time' },
-  { role: 'Product Designer', company: 'Sajha Labs', location: 'Remote', type: 'Contract' },
-  { role: 'React Developer', company: 'Seti Digital', location: 'Kathmandu', type: 'Part-time' },
-]
-
-function JobBoard() {
+export default function ProjectPreview({ project }) {
+  const { name, screens } = project
   const [index, setIndex] = useState(0)
-  const [saved, setSaved] = useState([])
-  const job = jobs[index]
-  const bookmarked = saved.includes(job)
+  const [open, setOpen] = useState(false)
+  const touch = useRef(null)
+  const current = screens[index]
 
-  function move(step) {
-    setIndex((index + step + jobs.length) % jobs.length)
+  function step(by) {
+    setIndex(i => (i + by + screens.length) % screens.length)
   }
 
-  return (
-    <div className="demo jobs">
-      <div className="demo-card">
-        <div className="demo-row">
-          <span className="company"><Layers size={20} /></span>
-          <strong>{job.company}</strong>
-          <button aria-label="Save job" aria-pressed={bookmarked}
-            onClick={() => setSaved(bookmarked ? saved.filter(item => item !== job) : [...saved, job])}>
-            <Bookmark fill={bookmarked ? 'currentColor' : 'none'} />
-          </button>
-        </div>
-        <div className="vacancy" aria-live="polite">
-          <strong>{job.role}</strong>
-          {job.location} · {job.type}
-        </div>
-        <div className="demo-controls">
-          <span>{bookmarked ? 'Saved' : `${index + 1} of ${jobs.length} jobs`}</span>
-          <button aria-label="Previous job" onClick={() => move(-1)}><ChevronLeft /></button>
-          <button aria-label="Next job" onClick={() => move(1)}><ChevronRight /></button>
-        </div>
-      </div>
+  function onKeyDown(event) {
+    if (event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.key === 'ArrowLeft') step(-1)
+    if (event.key === 'ArrowRight') step(1)
+  }
+
+  const swipe = {
+    onTouchStart(event) {
+      touch.current = event.touches.length === 1 ? event.touches[0] : null
+    },
+    onTouchEnd(event) {
+      if (!touch.current) return
+      const dx = event.changedTouches[0].clientX - touch.current.clientX
+      const dy = event.changedTouches[0].clientY - touch.current.clientY
+      touch.current = null
+      if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) step(dx < 0 ? 1 : -1)
+    },
+  }
+
+  const controls = <div className="screen-controls">
+    <span aria-live="polite" aria-atomic="true">
+      <span className="screen-count">{index + 1} / {screens.length}</span>
+      {current.title}
+    </span>
+    <IconButton color="inherit" onClick={() => step(-1)} aria-label={`Previous ${name} screenshot`}>
+      <ChevronLeft size={20} />
+    </IconButton>
+    <IconButton color="inherit" onClick={() => step(1)} aria-label={`Next ${name} screenshot`}>
+      <ChevronRight size={20} />
+    </IconButton>
+  </div>
+
+  return <>
+    <div className="gallery" data-project={name} role="group" aria-label={`${name} screenshots`} onKeyDown={onKeyDown}>
+      <button className="screen" aria-label={`Enlarge ${name} screenshot and view project details`}
+        aria-haspopup="dialog" onClick={() => setOpen(true)} {...swipe}>
+        {screens.map((screen, i) => (
+          <img key={screen.image} src={screen.image} alt={screen.alt} width="1800" height="1260"
+            loading="lazy" decoding="async" aria-hidden={i !== index} />
+        ))}
+        <span className="expand"><Expand size={17} /></span>
+      </button>
+      {controls}
     </div>
-  )
-}
-
-function Discussion() {
-  const [liked, setLiked] = useState(false)
-  const [expanded, setExpanded] = useState(false)
-
-  return (
-    <div className="demo discussion">
-      <div className="demo-card">
-        <div className="demo-row">
-          <span className="initials">MK</span>
-          <strong>Maya K.</strong>
-          <span>Travel</span>
-        </div>
-        <div className="question">Where’s your favorite spot to watch the sunrise in Pokhara?</div>
-        <div className="demo-controls">
-          <button aria-pressed={liked} aria-label="Like post" onClick={() => setLiked(!liked)}>
-            <Heart fill={liked ? 'currentColor' : 'none'} /> {liked ? 13 : 12}
-          </button>
-          <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            <MessageCircle /> {expanded ? 'Hide replies' : '2 replies'}
-          </button>
-        </div>
-        {expanded && (
-          <div className="replies">
-            <div><strong>Asha</strong> Sarangkot on a clear morning!</div>
-            <div><strong>Hari</strong> The trail up to Kahun Danda.</div>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-const candidates = ['Anita Rai', 'Nabin Shah']
-
-function Ballot() {
-  const [choice, setChoice] = useState(null)
-  const [submitted, setSubmitted] = useState(false)
-
-  return (
-    <div className="demo ballot">
-      <div className="demo-card">
-        <strong>Club representative</strong>
-        {submitted ? (
-          <div role="status">
-            <div className="counts">
-              {candidates.map((name, i) => {
-                const count = (i === 0 ? 26 : 23) + Number(choice === name)
-                return (
-                  <div key={name}>
-                    <span>{name}</span><span>{count} votes</span>
-                    <progress max="50" value={count} aria-label={name} />
-                  </div>
-                )
-              })}
-            </div>
-            <button onClick={() => { setChoice(null); setSubmitted(false) }}><RotateCcw /> Reset preview</button>
-          </div>
-        ) : (
-          <>
-            {candidates.map(name => (
-              <label key={name}>
-                <input type="radio" name="candidate" checked={choice === name} onChange={() => setChoice(name)} />
-                {name}
-              </label>
-            ))}
-            <button disabled={!choice} onClick={() => setSubmitted(true)}><Check /> Cast sample vote</button>
-          </>
-        )}
-      </div>
-    </div>
-  )
-}
-
-const previews = { JobBridge: JobBoard, CHAUTARI: Discussion, eMATADAN: Ballot }
-
-export default function ProjectPreview({ name }) {
-  const Preview = previews[name]
-  return (
-    <div role="group" aria-label={`${name} interactive preview with sample data`}>
-      <Preview />
-    </div>
-  )
+    <Dialog open={open} onClose={() => setOpen(false)} onKeyDown={onKeyDown}
+      aria-labelledby={`${name}-detail`} fullWidth maxWidth="md" className="screen-dialog">
+      <DialogTitle id={`${name}-detail`}>
+        {name}
+        <IconButton color="inherit" aria-label="Close gallery" onClick={() => setOpen(false)}><X /></IconButton>
+      </DialogTitle>
+      <DialogContent>
+        <a className="full-shot" href={current.image} target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${current.title} screenshot at full resolution`} {...swipe}>
+          <img src={current.image} width="1800" height="1260" alt={current.alt} />
+          <span className="expand"><ZoomIn size={18} /></span>
+        </a>
+        {controls}
+        <p>{project.details}</p>
+        <Button href={project.site} target="_blank" rel="noopener noreferrer" variant="contained"
+          endIcon={<ArrowUpRight />}>View live site</Button>
+      </DialogContent>
+    </Dialog>
+  </>
 }
