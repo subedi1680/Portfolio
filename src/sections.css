@@ -11,10 +11,10 @@
 .text-link svg { width: 18px; height: 18px; transition: transform .24s ease; }
 .text-link:hover svg { transform: translateX(4px); }
 .summary .text-link { margin-top: 10px; }
-:is(.profile-grid, .profile-grid > *, .bio, .gallery, .stack li, .work, .story section, footer) {
+:is(.skills, .bio, .gallery, .stack li, .milestone, .work, .story section, footer) {
   transition: background-color .35s, color .35s, border-color .35s;
 }
-p, .nav-link, .skills li, .skills li svg, .brand span, .brand svg, .hero h1 span, .text-link {
+p, .nav-link, .skill-icon, .skills li, .skills li svg, .brand span, .brand svg, .hero h1 span, .text-link {
   transition: color .3s;
 }
 body .to-top.MuiIconButton-root {
@@ -38,8 +38,26 @@ body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
 
 /* Experience, education and training */
 #experience {
-  margin-block: 32px 156px;
-  scroll-margin-top: calc(var(--nav-height) + 24px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  padding: 96px 0 176px;
+}
+#experience h2 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+  font-size: clamp(28px, 2.5vw, 34px);
+}
+.milestone {
+  border-radius: 50%;
+  height: 46px;
+  width: 46px;
+  background: color-mix(in srgb, var(--violet) 10%, var(--surface));
+  color: var(--violet);
+  display: grid;
+  place-items: center;
 }
 .timeline {
   list-style: none;
@@ -51,7 +69,7 @@ body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
 .period { color: var(--body); font-size: 15px; font-weight: 600; }
 .timeline h3 { margin-top: 6px; font-size: clamp(19px, 1.7vw, 21px); line-height: 1.4; letter-spacing: -.025em; text-wrap: balance; }
 .timeline strong { display: block; margin: 6px 0; color: var(--violet); font-weight: 650; text-wrap: balance; }
-.timeline p { line-height: 1.7; text-wrap: balance; max-width: 46ch; margin-inline: auto; }
+.timeline p { line-height: 1.7; text-wrap: pretty; }
 
 /* Case studies */
 .study { padding: 40px 0 176px; }
@@ -83,7 +101,13 @@ body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
   .study-intro { padding: 30px 0 48px; gap: 32px; }
   .story section { padding: 30px 0; gap: 14px; }
 }
+@media (max-width: 860px) {
+  #experience { grid-template-columns: 1fr; padding: 72px 0 152px; max-width: 530px; gap: 36px; }
+  #experience section + section { border-top: 1px solid var(--rule); padding-top: 32px; }
+}
 @media (max-width: 1050px) {
+  #experience h2 { font-size: 26px; margin-bottom: 18px; gap: 12px; }
+  .milestone { width: 40px; height: 40px; }
   .period { font-size: 14px; }
   .timeline strong, .timeline p { font-size: 15px; }
 }
