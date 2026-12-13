@@ -42,21 +42,19 @@ export default function About() {
         <h2>A little about me</h2>
         <p>I’m a computer engineering graduate from Pokhara. I like working on the details that make the next step obvious, like keeping a shortlist within reach or showing someone exactly how their vote changed the count.</p>
       </div>
-      <div className="skills wrap" role="group" aria-label="Technical skills">
+      <div className="skills profile-grid wrap" role="group" aria-label="Technical skills">
         {skills.map(([Icon, title, tools]) => <article key={title}>
-          <div className="skill-icon">{createElement(Icon, { size: 29, 'aria-hidden': true })}</div>
+          <div className="profile-icon">{createElement(Icon, { size: 29, 'aria-hidden': true })}</div>
           <h3>{title}</h3>
           <ul>{tools.map(([Logo, name]) => <li key={name}>{createElement(Logo, { 'aria-hidden': true })}{name}</li>)}</ul>
         </article>)}
       </div>
     </section>
-    <div className="wrap" id="experience">
+    <div className="profile-grid wrap" id="experience">
       {background.map(([heading, Icon, entries]) => (
         <section key={heading} aria-labelledby={heading + "-title"}>
-          <h2 id={heading + "-title"}>
-            <span className="milestone">{createElement(Icon, { size: 22, 'aria-hidden': true })}</span>
-            {heading}
-          </h2>
+          <div className="profile-icon">{createElement(Icon, { size: 29, 'aria-hidden': true })}</div>
+          <h2 id={heading + "-title"}>{heading}</h2>
           <ol className="timeline">
             {entries.map(([period, title, place, detail]) => <li key={title}>
               <span className="period">{period}</span>
