@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const purple = 0x8052f4, shell = 0xdfd7ff, navy = 0x252340, mint = 0x60f1d0, yellow = 0xffbd38
 const vector = p => new T.Vector3(...p)
 
-export function buildDesk(canvas) {
+export function buildDesk(canvas, pointer, motion) {
   const host = canvas.parentElement
   const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true})
   const scene = new T.Scene()
@@ -59,16 +59,15 @@ export function buildDesk(canvas) {
   ctx.fillStyle = grad
   ctx.fillRect(0,0,128,128)
   const shadowMap = new T.CanvasTexture(texture)
-  function shadow(x,z,w,d,opacity,y=0) {
+  function shadow(x,z,w,d,opacity,y=0,parent=scene) {
     const mat = new T.MeshBasicMaterial({map:shadowMap,opacity,transparent:true,depthWrite:false})
-    mesh(scene,new T.PlaneGeometry(w,d),mat,x,y,z).rotation.x=-Math.PI/2
+    mesh(parent,new T.PlaneGeometry(w,d),mat,x,y,z).rotation.x=-Math.PI/2
   }
   shadow(0,.25,11.5,5.3,.22)
   shadow(0,.1,5.5,3.8,.55)
   shadow(0,1.93,5.3,1.8,.5)
 
   const pc = group(scene)
-  pc.rotation.y=-.19
   block(pc,0x9783da,0,.22,0,3.55,.42,1.73,.18)
   block(pc,shell,0,.34,0,3.54,.28,1.72,.13)
   block(pc,0x9b86ea,0,2.14,-.46,3.92,3.41,1.7,.36)
@@ -103,8 +102,9 @@ export function buildDesk(canvas) {
     }
   }
   block(keys,0xbca6ff,0,.32,.29,2.04,.14,.24,.05)
-  shadow(2.37,2.14,1.4,1.4,.5)
-  const mouse = group(scene,2.34,.14,2.08)
+  const mouseBase = group(scene,2.34,0,2.08)
+  shadow(.03,.06,1.4,1.4,.5,0,mouseBase)
+  const mouse = group(mouseBase,0,.14,0)
   mouse.rotation.y=-.35
   ball(mouse,shell,0,0,0,.39,.24,.55)
   ball(mouse,purple,0,.22,-.1,.045,.048,.12)
@@ -177,22 +177,27 @@ export function buildDesk(canvas) {
   ball(scene,purple,4.97,3.61,0,.083)
   ball(scene,0xbfa6ff,2.65,2.51,0,.12)
 
-  const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  let tx=0, ty=0, x=0, y=0, last=0, frame, visible=false
-  function point(e) {
-    const rect=canvas.getBoundingClientRect()
-    tx=T.MathUtils.clamp((e.clientX-rect.left)/rect.width*2-1,-1,1)
-    ty=T.MathUtils.clamp((e.clientY-rect.top)/rect.height*2-1,-1,1)
-  }
-  function render(now=0) {
-    const t=motion.matches ? 0 : now/1000
-    const ease=1-Math.exp(-Math.min(.1,(now-last)/1000)*6)
-    last=now
-    x+=(tx-x)*ease
-    y+=(ty-y)*ease
-    camera.position.set(x*1.25,7+y*.55,21)
-    camera.lookAt(0,1.93,0)
-    face.position.set(.23*x,2.4-.125*y,1.29)
+  const gaze = new T.Vector2()
+  const turn = new T.Vector2()
+  let last = 0, frame, visible = false
+
+  function render(now = performance.now()) {
+    const t = motion.matches ? 0 : now / 1000
+    const dt = T.MathUtils.clamp((now - last) / 1000, 0, .1)
+    last = now
+    if (motion.matches) {
+      gaze.set(0, 0)
+      turn.set(0, 0)
+    } else {
+      // Separate response times let the gaze lead the heavier monitor at any frame rate.
+      gaze.lerp(pointer, 1 - Math.exp(-11 * dt))
+      turn.lerp(pointer, 1 - Math.exp(-5.5 * dt))
+    }
+    camera.position.set(-turn.x * .85, 7 + turn.y * .55, 21)
+    camera.lookAt(0, 1.93, 0)
+    pc.rotation.y = -.19 + turn.x * .08
+    face.position.set(gaze.x * .22, 2.4 - gaze.y * .15, 1.29)
+    mouseBase.position.set(2.34 + gaze.x * .14, 0, 2.08 + gaze.y * .09)
     const blink=Math.min(1,Math.abs((t+1.1)%4.8-2.4)*10)
     eyes.forEach(eye=>eye.scale.y=.11+.89*blink)
     left.position.y=3.65+Math.sin(t*1.62)*.1
@@ -204,12 +209,19 @@ export function buildDesk(canvas) {
   }
   function tick(time) {
     render(time)
-    frame=requestAnimationFrame(tick)
+    if (!motion.matches && visible) frame = requestAnimationFrame(tick)
   }
   function update() {
     cancelAnimationFrame(frame)
-    if(motion.matches) { x=y=tx=ty=0; render() }
-    else if(visible) frame=requestAnimationFrame(tick)
+    if (!visible) {
+      gaze.set(0, 0)
+      turn.set(0, 0)
+    } else if (motion.matches) {
+      render()
+    } else {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
   }
   const observer=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; update() })
   const resize=new ResizeObserver(()=>{
@@ -221,9 +233,7 @@ export function buildDesk(canvas) {
   resize.observe(host)
   observer.observe(host)
   motion.addEventListener('change',update)
-  window.addEventListener('pointermove',point,{passive:true})
   return ()=>{
-    window.removeEventListener('pointermove',point)
     motion.removeEventListener('change',update)
     resize.disconnect()
     observer.disconnect()
