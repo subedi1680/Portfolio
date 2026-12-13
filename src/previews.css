@@ -1,4 +1,4 @@
-#projects { text-align: center; padding-block: 96px 152px; }
+#projects { text-align: center; padding-block: 76px 90px; }
 #projects > p { margin-top: 16px; font-size: 17px; text-wrap: balance; }
 #projects .guest-note { font-size: 14px; margin-top: 0; }
 .work {
@@ -163,7 +163,7 @@
   .summary p { margin-block: 10px 16px; }
 }
 @media (max-width: 650px) {
-  #projects { padding-block: 74px 134px; }
+  #projects { padding-block: 54px 64px; }
   #projects > p { font-size: 16px; }
   .work { padding-block: 36px; }
   .gallery { --inset: 14px; border-radius: 18px; }

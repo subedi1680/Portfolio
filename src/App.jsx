@@ -1,32 +1,40 @@
-import { createElement, useEffect, useMemo, useState } from 'react'
-import { Button, CssBaseline, IconButton, Menu, MenuItem, ThemeProvider, createTheme } from '@mui/material'
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, CodeXml, Copy, Database, Layers, Menu as MenuIcon, Moon, Sun } from 'lucide-react'
-import { email, github, linkedin, resume } from './content'
-import Projects from './Projects'
+import { useEffect, useMemo, useState } from 'react'
+import { Button, CssBaseline, IconButton, Menu, MenuItem, ThemeProvider, createTheme, useScrollTrigger } from '@mui/material'
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Download, Menu as MenuIcon, Moon, Sun } from 'lucide-react'
+import { email, github, linkedin, projects, resume } from './content'
+import Projects, { CaseStudy } from './Projects'
+import About from './About'
 import Desk from './Desk'
 
-const nav = [['About', '#about'], ['Projects', '#projects']]
+const nav = [['Projects', '/#projects'], ['About', '/#about'], ['Experience', '/#experience']]
+const path = window.location.pathname.replace(/\/(index\.html)?$/, "")
+const study = projects.find(project => path === `/projects/${project.slug}`)
 
 function Header({ dark, toggle }) {
   const [anchor, setAnchor] = useState(null)
-  return <header id="home" className="wrap">
-    <a className="brand" href="#home" aria-label="Rajan Subedi home">
-      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
-        <path d="M3 5 16 18 3 31M19 30H37" stroke="currentColor" strokeWidth="5.5" strokeLinejoin="round" />
-      </svg>rajan<span>.</span>
-    </a>
-    <nav aria-label="Main">
-      {nav.map(([label, url]) => <a key={url} href={url}>{label}</a>)}
-      <IconButton aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggle} color="inherit">
-        {dark ? <Sun size={22} /> : <Moon size={22} />}
-      </IconButton>
-      <Button variant="outlined" className="hello" href="#contact">Say hello</Button>
-      <IconButton className="mobile" aria-label="Open navigation" aria-haspopup="menu" aria-expanded={Boolean(anchor)}
-        onClick={event => setAnchor(event.currentTarget)} color="inherit"><MenuIcon /></IconButton>
-      <Menu open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)}>
-        {nav.map(([label, url]) => <MenuItem key={url} component="a" href={url} onClick={() => setAnchor(null)}>{label}</MenuItem>)}
-      </Menu>
-    </nav>
+  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 12 })
+  return <header className={scrolled ? 'scrolled' : ''}>
+    <div className="bar wrap">
+      <a className="brand" href="/#home" aria-label="Rajan Subedi home">
+        <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
+          <path d="M3 5 16 18 3 31M19 30H37" stroke="currentColor" strokeWidth="5.5" strokeLinejoin="round" />
+        </svg>rajan<span>.</span>
+      </a>
+      <nav aria-label="Main">
+        {nav.map(([label, url]) => <a key={url} className="nav-link" href={url}>{label}</a>)}
+        <a className="nav-link" href={resume} download>Résumé <Download size={16} /></a>
+        <IconButton aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggle} color="inherit">
+          {dark ? <Sun size={22} /> : <Moon size={22} />}
+        </IconButton>
+        <Button variant="outlined" className="hello" href="#contact">Say hello</Button>
+        <IconButton className="mobile" aria-label="Open navigation" aria-haspopup="menu" aria-expanded={Boolean(anchor)}
+          onClick={event => setAnchor(event.currentTarget)} color="inherit"><MenuIcon /></IconButton>
+        <Menu disableScrollLock open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)}>
+          {nav.map(([label, url]) => <MenuItem key={url} component="a" href={url} onClick={() => setAnchor(null)}>{label}</MenuItem>)}
+          <MenuItem component="a" href={resume} download onClick={() => setAnchor(null)}>Download résumé</MenuItem>
+        </Menu>
+      </nav>
+    </div>
   </header>
 }
 
@@ -34,7 +42,7 @@ function Hero() {
   return <section className="hero">
     <div className="intro">
       <h1>Hi, I’m <span>Rajan Subedi</span>.</h1>
-      <p>I’m a frontend developer based in Pokhara, Nepal.</p>
+      <p>I’m a frontend developer building responsive web apps in Pokhara, Nepal.</p>
       <div className="actions">
         <Button href="#projects" variant="contained" endIcon={<ArrowDown />}>View projects</Button>
         <Button href={resume} target="_blank" rel="noopener noreferrer" variant="outlined" endIcon={<ArrowUpRight />}>Résumé</Button>
@@ -44,28 +52,12 @@ function Hero() {
   </section>
 }
 
-const skills = [
-  [CodeXml, 'Frontend', 'I build responsive layouts and interactive components for the web.', 'React, JavaScript, HTML, CSS, Material UI, Tailwind CSS'],
-  [Layers, 'Backend', 'I connect interfaces to APIs and handle what happens after a click.', 'Node.js, Express, PHP, Python, Django'],
-  [Database, 'Data & tools', 'I model the data behind each feature and keep track of changes with Git.', 'MongoDB, MySQL, Git, GitHub, VS Code'],
-]
-
-function About() {
-  return <section id="about">
-    <div className="bio">
-      <h2>A little about me</h2>
-      <p>I graduated in computer engineering from Gandaki College of Engineering and Science in Pokhara in 2026. I like working on the small decisions that make an app easier to use, from saving a job for later to following a conversation.</p>
-    </div>
-    <div className="skills wrap">
-      {skills.map(([icon, title, copy, tools]) => <article key={title}>
-        <div className="skill-icon">{createElement(icon, {size:29})}</div>
-        <h3>{title}</h3>
-        <p>{copy}</p>
-        <strong>What I use</strong>
-        <p>{tools}</p>
-      </article>)}
-    </div>
-  </section>
+function BackToTop() {
+  const visible = useScrollTrigger({ disableHysteresis: true, threshold: 510 })
+  return <IconButton className={`to-top${visible ? ' shown' : ''}`} href="#home"
+    aria-label="Back to top" tabIndex={visible ? 0 : -1} aria-hidden={!visible}>
+    <ArrowUp size={20} />
+  </IconButton>
 }
 
 function Contact() {
@@ -98,7 +90,6 @@ function Contact() {
       <span>© {new Date().getFullYear()} Rajan Subedi</span>
       <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
       <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a>
-      <IconButton href="#home" color="inherit" aria-label="Back to top"><ArrowUp /></IconButton>
     </div>
   </footer>
 }
@@ -135,7 +126,7 @@ export default function App() {
         }
       }
     }, { threshold: 0.04 })
-    const blocks = document.querySelectorAll('.skills article, .work, .contact')
+    const blocks = document.querySelectorAll('.skills article, .work, .timeline li, .contact')
     blocks.forEach(block => observer.observe(block))
     return () => observer.disconnect()
   }, [])
@@ -144,7 +135,10 @@ export default function App() {
     <CssBaseline />
     <a href="#main" className="skip">Skip to content</a>
     <Header dark={dark} toggle={toggle} />
-    <main id="main"><Hero /><About /><Projects /></main>
+    <main id="main">
+      {study ? <CaseStudy project={study} /> : <><Hero /><Projects /><About /></>}
+    </main>
+    <BackToTop />
     <Contact />
   </ThemeProvider>
 }

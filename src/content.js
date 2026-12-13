@@ -1,3 +1,4 @@
+import { studies } from './studies'
 import board from './assets/projects/jobbridge-board.webp'
 import role from './assets/projects/jobbridge-role.webp'
 import saved from './assets/projects/jobbridge-saved.webp'
@@ -15,7 +16,8 @@ export const resume = '/Rajan-Subedi-cv.pdf'
 
 export const projects = [
   {
-    name: 'JobBridge',
+    slug: 'jobbridge',
+    ...studies.jobbridge,
     site: 'https://jobbridge-rajan.vercel.app/',
     description: 'A job board for openings across Nepal. Search by skill or location, compare salaries, and save roles to a private shortlist.',
     stack: ['React', 'Express', 'MongoDB', 'Redis'],
@@ -27,7 +29,8 @@ export const projects = [
     details: 'The full hiring platform also helps candidates match their skills to job requirements, apply with a CV, and track each application.',
   },
   {
-    name: 'CHAUTARI',
+    slug: 'chautari',
+    ...studies.chautari,
     site: 'https://chautarii.vercel.app/',
     description: 'A community forum inspired by Nepal’s traditional gathering places. Browse conversations by topic, read replies, and react to posts.',
     stack: ['React', 'Node.js', 'MongoDB', 'Socket.IO'],
@@ -39,7 +42,8 @@ export const projects = [
     details: 'My team at Gandaki College of Engineering and Science built CHAUTARI for local communities. The full app supports multimedia posts and real-time notifications.',
   },
   {
-    name: 'eMATADAN',
+    slug: 'ematadan',
+    ...studies.ematadan,
     site: 'https://ematadan.onrender.com/',
     description: 'An online voting app with a practice election. Manage the candidates, cast a ballot for club representative, and see how one vote changes the result.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],

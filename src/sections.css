@@ -1,0 +1,140 @@
+/* Shared links and theme transitions */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  color: var(--violet);
+  font-weight: 700;
+  padding-block: 9px;
+}
+.text-link svg { width: 18px; height: 18px; transition: transform .24s ease; }
+.text-link:hover svg { transform: translateX(4px); }
+.summary .text-link { margin-top: 10px; }
+:is(.skills, .bio, .gallery, .stack li, .milestone, .work, .story section, footer) {
+  transition: background-color .35s, color .35s, border-color .35s;
+}
+p, .nav-link, .skill-icon, .skills li, .skills li svg, .brand span, .brand svg, .hero h1 span, .text-link {
+  transition: color .3s;
+}
+body .to-top.MuiIconButton-root {
+  z-index: 12;
+  position: fixed;
+  right: clamp(12px, 2vw, 34px);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  color: var(--violet);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: 0 4px 18px #1a193a19;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .25s, visibility .25s, transform .3s;
+}
+body .to-top.MuiIconButton-root.shown { opacity: 1; visibility: visible; transform: none; }
+body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
+
+/* Experience */
+#experience { padding: 105px 0 184px; }
+#experience > h2 { text-align: center; }
+.timeline { list-style: none; max-width: 854px; margin: 62px auto 0; padding: 0; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 174px 44px 1fr;
+  column-gap: 28px;
+  position: relative;
+}
+.timeline li:not(:last-child) { padding-bottom: 46px; }
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  background: var(--rule);
+  top: 44px;
+  left: 224px;
+  bottom: 0;
+}
+.milestone {
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  background: color-mix(in srgb, var(--violet) 10%, var(--surface));
+  color: var(--violet);
+  display: grid;
+  place-items: center;
+}
+.period { text-align: right; padding-top: 9px; color: var(--body); font-size: 15px; font-weight: 600; }
+.timeline h3 { margin-top: 5px; font-size: 21px; line-height: 1.4; letter-spacing: -.025em; }
+.timeline strong { display: block; margin: 6px 0; color: var(--violet); font-weight: 650; }
+.timeline p { line-height: 1.7; }
+
+/* Case studies */
+.study { padding: 40px 0 176px; }
+.study > .text-link:hover svg { transform: translateX(-4px); }
+.study-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.42fr);
+  align-items: center;
+  gap: clamp(40px, 5.5vw, 80px);
+  padding: 36px 0 80px;
+}
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+.study h1 { font-size: clamp(42px, 4.4vw, 66px); letter-spacing: -.05em; margin-top: 8px; }
+.study .summary p { font-size: clamp(20px, 2vw, 26px); letter-spacing: -.025em; line-height: 1.4; margin: 14px 0 26px; }
+.story section {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 7%;
+  padding: 46px 2%;
+  border-top: 1px solid var(--rule);
+}
+.story h2 { font-size: clamp(23px, 2vw, 28px); text-wrap: balance; line-height: 1.3; }
+.story p { max-width: 66ch; font-size: clamp(16px, 1.3vw, 18px); }
+.story .text-link { margin-top: 14px; }
+.next-study { display: flex; width: fit-content; margin-left: auto; font-size: 18px; }
+@media (max-width: 950px) {
+  .study { max-width: 630px; padding-top: 24px; }
+  .study-intro, .story section { grid-template-columns: 1fr; }
+  .study-intro { padding: 30px 0 48px; gap: 32px; }
+  .story section { padding: 30px 0; gap: 14px; }
+}
+@media (max-width: 760px) {
+  #experience { padding: 78px 0 152px; max-width: 500px; }
+  .timeline { margin-top: 42px; }
+  .timeline li { grid-template-columns: 36px 1fr; column-gap: 16px; }
+  .timeline li:not(:last-child) { padding-bottom: 34px; }
+  .timeline li:not(:last-child)::before { left: 18px; top: 36px; }
+  .milestone { grid-area: 1/1/3/2; width: 36px; height: 36px; }
+  .period { text-align: left; padding-top: 4px; font-size: 14px; }
+  .timeline h3 { font-size: 19px; }
+  .timeline strong, .timeline p { font-size: 15px; }
+  .study { padding-bottom: 150px; }
+  .next-study { font-size: 16px; }
+  .skills li { font-size: 14px; }
+  .skills ul { gap: 14px 18px; }
+}
+/* On narrow screens, keep the shortcut in the header, clear of text and gallery controls. */
+@media (max-width: 1200px) {
+  body .to-top.MuiIconButton-root {
+    z-index: 101;
+    inset: calc(var(--nav-height) / 2 - 18px) auto auto calc(6% + 128px);
+    width: 36px;
+    height: 36px;
+    box-shadow: none;
+  }
+  .socials { padding-right: 0; }
+}
+@media (max-width: 860px) {
+  .bar { width: 92%; }
+  body .to-top.MuiIconButton-root { left: calc(4% + 100px); }
+}
+@media (max-width: 360px) {
+  body .to-top.MuiIconButton-root { left: calc(4% + 92px); }
+  nav { gap: 11px; }
+  nav .hello.MuiButton-root { padding-inline: 10px; }
+  .address { font-size: 15px; }
+  .hero .actions, .summary .actions { gap: 6px; }
+  .hero .MuiButton-root { padding-inline: 12px; }
+}
