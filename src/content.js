@@ -15,7 +15,7 @@ import access from './assets/projects/myagdi-access.webp'
 export const email = 'subedi1680@gmail.com'
 export const github = 'https://github.com/subedi1680'
 export const linkedin = 'https://www.linkedin.com/in/rajan-subedi-5b5336396/'
-export const resume = '/Rajan-Subedi-cv.pdf'
+export const resume = `/Rajan-Subedi-cv.pdf?v=${import.meta.env.CV_VERSION}`
 
 export const projects = [
   {
