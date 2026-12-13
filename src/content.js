@@ -21,6 +21,7 @@ export const projects = [
   {
     slug: 'myagdi-jyotish-sewa',
     ...studies['myagdi-jyotish-sewa'],
+    repo: `${github}/myagdi-jyotish-sewa`,
     site: 'https://myagdi-jyotish-sewa.vercel.app/',
     description: 'A website for an astrology practice in Pokhara. Visitors can compare consultations in Nepali or English and request an appointment through WhatsApp.',
     stack: ['React', 'Vite', 'JavaScript', 'CSS'],
