@@ -1,7 +1,20 @@
 import { useRef, useState } from 'react'
-import { Button, Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material'
+import { Button, Dialog, DialogTitle, DialogContent, IconButton, useMediaQuery } from '@mui/material'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X, ZoomIn } from 'lucide-react'
 import './previews.css'
+
+// Measure the stationary button so the tilted image never changes its own hit area.
+function tiltScreen({ currentTarget, pointerType, clientX, clientY }) {
+  if (pointerType !== 'mouse') return
+  const rect = currentTarget.getBoundingClientRect()
+  const x = Math.min((clientX - rect.left) / rect.width, 1) - 0.5
+  const y = Math.min((clientY - rect.top) / rect.height, 1) - 0.5
+  currentTarget.style.setProperty('--tilt', `rotateX(${-6 * y}deg) rotateY(${7 * x}deg)`)
+}
+
+function resetScreen(event) {
+  event.currentTarget.style.removeProperty('--tilt')
+}
 
 export default function ProjectPreview({ project }) {
   const { name, screens } = project
@@ -9,6 +22,7 @@ export default function ProjectPreview({ project }) {
   const [open, setOpen] = useState(false)
   const touch = useRef(null)
   const current = screens[index]
+  const canTilt = useMediaQuery('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
 
   function step(by) {
     setIndex(i => (i + by + screens.length) % screens.length)
@@ -33,10 +47,15 @@ export default function ProjectPreview({ project }) {
     },
   }
 
+  const images = screens.map((screen, i) => (
+    <img key={screen.image} src={screen.image} alt={screen.alt} width="1800" height="1260"
+      loading="lazy" decoding="async" aria-hidden={i !== index} />
+  ))
+
   const controls = <div className="screen-controls">
     <span aria-live="polite" aria-atomic="true">
       <span className="screen-count">{index + 1} / {screens.length}</span>
-      {current.title}
+      <span className="screen-title" key={index}>{current.title}</span>
     </span>
     <IconButton color="inherit" onClick={() => step(-1)} aria-label={`Previous ${name} screenshot`}>
       <ChevronLeft size={20} />
@@ -49,12 +68,13 @@ export default function ProjectPreview({ project }) {
   return <>
     <div className="gallery" data-project={name} role="group" aria-label={`${name} screenshots`} onKeyDown={onKeyDown}>
       <button className="screen" aria-label={`Enlarge ${name} screenshot and view project details`}
-        aria-haspopup="dialog" onClick={() => setOpen(true)} {...swipe}>
-        {screens.map((screen, i) => (
-          <img key={screen.image} src={screen.image} alt={screen.alt} width="1800" height="1260"
-            loading="lazy" decoding="async" aria-hidden={i !== index} />
-        ))}
-        <span className="expand"><Expand size={17} /></span>
+        aria-haspopup="dialog" onClick={() => setOpen(true)} {...swipe}
+        onPointerMove={canTilt ? tiltScreen : undefined}
+        onPointerLeave={resetScreen} onPointerCancel={resetScreen}>
+        <span className="screen-plane">
+          {images}
+          <span className="expand"><Expand size={17} /></span>
+        </span>
       </button>
       {controls}
     </div>
@@ -67,7 +87,7 @@ export default function ProjectPreview({ project }) {
       <DialogContent>
         <a className="full-shot" href={current.image} target="_blank" rel="noopener noreferrer"
           aria-label={`Open ${current.title} screenshot at full resolution`} {...swipe}>
-          <img src={current.image} width="1800" height="1260" alt={current.alt} />
+          {images}
           <span className="expand"><ZoomIn size={18} /></span>
         </a>
         {controls}
