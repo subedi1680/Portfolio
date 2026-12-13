@@ -16,16 +16,23 @@ function resetScreen(event) {
   event.currentTarget.style.removeProperty('--tilt')
 }
 
-export default function ProjectPreview({ project }) {
+export default function ProjectPreview({ project, priority = false }) {
   const { name, screens } = project
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
+  const trigger = useRef(null)
   const touch = useRef(null)
   const current = screens[index]
   const canTilt = useMediaQuery('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
 
   function step(by) {
     setIndex(i => (i + by + screens.length) % screens.length)
+  }
+
+  function openGallery() {
+    // Release focus before the modal hides the rest of the page from assistive technology.
+    trigger.current.blur()
+    setOpen(true)
   }
 
   function onKeyDown(event) {
@@ -49,7 +56,7 @@ export default function ProjectPreview({ project }) {
 
   const images = screens.map((screen, i) => (
     <img key={screen.image} src={screen.image} alt={screen.alt} width="1800" height="1260"
-      loading="lazy" decoding="async" aria-hidden={i !== index} />
+      loading={priority && i === 0 ? 'eager' : 'lazy'} decoding="async" aria-hidden={i !== index} />
   ))
 
   const controls = <div className="screen-controls">
@@ -68,7 +75,7 @@ export default function ProjectPreview({ project }) {
   return <>
     <div className="gallery" data-project={name} role="group" aria-label={`${name} screenshots`} onKeyDown={onKeyDown}>
       <button className="screen" aria-label={`Enlarge ${name} screenshot and view project details`}
-        aria-haspopup="dialog" onClick={() => setOpen(true)} {...swipe}
+        ref={trigger} aria-haspopup="dialog" onClick={openGallery} {...swipe}
         onPointerMove={canTilt ? tiltScreen : undefined}
         onPointerLeave={resetScreen} onPointerCancel={resetScreen}>
         <span className="screen-plane">
@@ -79,10 +86,11 @@ export default function ProjectPreview({ project }) {
       {controls}
     </div>
     <Dialog open={open} onClose={() => setOpen(false)} onKeyDown={onKeyDown}
+      slotProps={{ transition: { onExited: () => trigger.current?.focus({ preventScroll: true }) } }}
       aria-labelledby={`${project.slug}-detail`} fullWidth maxWidth="md" className="screen-dialog">
       <DialogTitle id={`${project.slug}-detail`}>
         {name}
-        <IconButton color="inherit" aria-label="Close gallery" onClick={() => setOpen(false)}><X /></IconButton>
+        <IconButton autoFocus color="inherit" aria-label="Close gallery" onClick={() => setOpen(false)}><X /></IconButton>
       </DialogTitle>
       <DialogContent>
         <a className="full-shot" href={current.image} target="_blank" rel="noopener noreferrer"

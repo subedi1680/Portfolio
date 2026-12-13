@@ -31,7 +31,7 @@ export function CaseStudy({ project }) {
         <p>{project.title}</p>
         <ProjectLinks project={project} />
       </div>
-      <ProjectPreview project={project} />
+      <ProjectPreview project={project} priority />
     </div>
     <div className="story">
       <section><h2>The problem</h2><p>{project.problem}</p></section>

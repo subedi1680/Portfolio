@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Button, CssBaseline, IconButton, Menu, MenuItem, ThemeProvider, createTheme, useScrollTrigger } from '@mui/material'
 import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Download, Menu as MenuIcon, Moon, Sun } from 'lucide-react'
 import { email, github, linkedin, projects, resume } from './content'
@@ -7,8 +7,13 @@ import About from './About'
 import Desk from './Desk'
 
 const nav = [['Projects', '/#projects'], ['About', '/#about'], ['Experience', '/#experience']]
-const path = window.location.pathname.replace(/\/(index\.html)?$/, "")
-const study = projects.find(project => path === `/projects/${project.slug}`)
+const readTheme = () => document.documentElement.dataset.theme === 'dark'
+const serverTheme = () => false
+function subscribeTheme(update) {
+  const observer = new MutationObserver(update)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => observer.disconnect()
+}
 
 function Header({ dark, toggle }) {
   const [anchor, setAnchor] = useState(null)
@@ -87,15 +92,17 @@ function Contact() {
       </div>
     </div>
     <div className="wrap socials">
-      <span>© {new Date().getFullYear()} Rajan Subedi</span>
+      <span suppressHydrationWarning>© {new Date().getFullYear()} Rajan Subedi</span>
       <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
       <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a>
     </div>
   </footer>
 }
 
-export default function App() {
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+export default function App({ pathname }) {
+  const path = pathname.replace(/\/(index\.html)?$/, '')
+  const study = projects.find(project => path === `/projects/${project.slug}`)
+  const dark = useSyncExternalStore(subscribeTheme, readTheme, serverTheme)
   const theme = useMemo(() => createTheme({
     palette: {
       mode: dark ? 'dark' : 'light',
@@ -111,7 +118,6 @@ export default function App() {
   function toggle() {
     const mode = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = mode
-    setDark(!dark)
     try { localStorage.setItem('portfolioTheme', mode) } catch { /* Session only. */ }
   }
 

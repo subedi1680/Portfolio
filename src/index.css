@@ -20,7 +20,8 @@
   --rule:#383950;
 }
 main, main [id], footer { scroll-margin-top:var(--nav-height); }
-html body { transition:background-color .35s,color .35s; }
+html body { background-color:var(--page); transition:background-color .35s,color .35s; }
+html[data-theme=dark] body { color:#f6f5ff; }
 ::selection { background:#cebefd; color:#1a1841; }
 a { text-decoration:none; color:inherit; }
 a:hover { color:var(--violet); }

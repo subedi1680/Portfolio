@@ -1,6 +1,7 @@
 export const studies = {
   jobbridge: {
     name: 'JobBridge',
+    subject: 'Job Board for Nepal',
     team: true,
     title: 'From browsing jobs to tracking applications',
     problem: 'A job seeker comparing roles across Nepal needs to know the salary, location, and working arrangement before opening a listing. Once they apply, they need a reliable record of what they sent.',
@@ -11,6 +12,7 @@ export const studies = {
   },
   chautari: {
     name: 'CHAUTARI',
+    subject: 'Community Discussion Forum',
     team: true,
     title: 'A gathering place for local conversations',
     problem: 'A chautari is a place to pause and talk in Nepal. Our team at Gandaki College of Engineering and Science wanted to bring that feeling online. The challenge was helping readers find a conversation without losing their place in the feed.',
@@ -21,6 +23,7 @@ export const studies = {
   },
   ematadan: {
     name: 'eMATADAN',
+    subject: 'Online Voting App',
     team: true,
     title: 'Making a practice election easy to follow',
     problem: 'Voting is a short interaction with an important final step. Voters need to see which candidate they selected, whether the ballot counted, and what happened to the totals.',
@@ -31,6 +34,7 @@ export const studies = {
   },
   'myagdi-jyotish-sewa': {
     name: 'Myagdi Jyotish Sewa',
+    subject: 'Bilingual Astrology Website',
     team: false,
     title: 'One consultation guide in Nepali and English',
     problem: 'Visitors to a Pokhara astrology practice need to know what each consultation covers, what to prepare, and whether they can meet online. Some prefer to read in Nepali, while others want to share the information in English.',
