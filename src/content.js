@@ -19,6 +19,19 @@ export const resume = '/Rajan-Subedi-cv.pdf'
 
 export const projects = [
   {
+    slug: 'myagdi-jyotish-sewa',
+    ...studies['myagdi-jyotish-sewa'],
+    site: 'https://myagdi-jyotish-sewa.vercel.app/',
+    description: 'A website for an astrology practice in Pokhara. Visitors can compare consultations in Nepali or English and request an appointment through WhatsApp.',
+    stack: ['React', 'Vite', 'JavaScript', 'CSS'],
+    screens: [
+      { image: nepali, title: 'Nepali homepage', alt: 'Nepali introduction to the practice beside a gold-framed illustration of Ganesha.' },
+      { image: services, title: 'Consultations', alt: 'Illustrated cards for birth chart readings, marriage compatibility, and career guidance in English.' },
+      { image: access, title: 'Accessibility', alt: 'English homepage in dark mode with controls to pause animations and enlarge text.' },
+    ],
+    details: 'Each language has its own link. Visitors can switch languages and keep their preferences for dark mode, larger text, and motion.',
+  },
+  {
     slug: 'jobbridge',
     ...studies.jobbridge,
     repo: `${github}/JobBridge`,
@@ -59,19 +72,5 @@ export const projects = [
       { image: results, title: 'Election results', alt: 'A confirmed vote and a bar chart showing vote totals and percentages for each candidate.' },
     ],
     details: 'My team and I built eMATADAN for online elections. In this demo, each visitor gets a private practice ballot and can reset the election to try another outcome.',
-  },
-  {
-    slug: 'myagdi-jyotish-sewa',
-    ...studies['myagdi-jyotish-sewa'],
-    site: 'https://myagdi-jyotish-sewa.vercel.app/',
-    languages: ['Nepali', 'English'],
-    description: 'Visitors can compare birth chart readings, marriage consultations, and career guidance at a Pokhara astrology practice, then request a time through WhatsApp.',
-    stack: ['React', 'Vite', 'JavaScript', 'CSS'],
-    screens: [
-      { image: nepali, title: 'Nepali homepage', alt: 'Nepali introduction to the practice beside a gold-framed illustration of Ganesha.' },
-      { image: services, title: 'Consultations', alt: 'Illustrated cards for birth chart readings, marriage compatibility, and career guidance in English.' },
-      { image: access, title: 'Accessibility', alt: 'English homepage in dark mode with controls to pause animations and enlarge text.' },
-    ],
-    details: 'Each language has its own link. Visitors can switch languages and keep their preferences for dark mode, larger text, and motion.',
   },
 ]

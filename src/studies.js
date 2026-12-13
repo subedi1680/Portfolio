@@ -31,6 +31,7 @@ export const studies = {
   },
   'myagdi-jyotish-sewa': {
     name: 'Myagdi Jyotish Sewa',
+    team: false,
     title: 'One consultation guide in Nepali and English',
     problem: 'Visitors to a Pokhara astrology practice need to know what each consultation covers, what to prepare, and whether they can meet online. Some prefer to read in Nepali, while others want to share the information in English.',
     role: 'I built a bilingual React site that pairs each service with an illustration and a short explanation. Choosing a service opens WhatsApp with its name already in the message. Visitors can edit the message before sending it.',

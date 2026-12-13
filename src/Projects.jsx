@@ -1,5 +1,5 @@
 import { Button } from '@mui/material'
-import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml, Languages, UsersRound } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml, UserRound, UsersRound } from 'lucide-react'
 import { projects } from './content'
 import ProjectPreview from './ProjectPreviews'
 
@@ -26,7 +26,7 @@ export function CaseStudy({ project }) {
     <a className="text-link" href={`/#${projectId(project)}`}><ArrowLeft /> Back to projects</a>
     <div className="study-intro">
       <div className="summary">
-        <span className="eyebrow">{project.team && 'Team project · '}Case study</span>
+        <span className="eyebrow">{project.team ? 'Team' : 'Solo'} project · Case study</span>
         <h1>{project.name}</h1>
         <p>{project.title}</p>
         <ProjectLinks project={project} />
@@ -56,8 +56,7 @@ export default function Projects() {
         <ProjectPreview project={project} />
         <div className="summary">
           <span className="project-kind">
-            {project.team && <><UsersRound /> Team project</>}
-            {project.languages && <><Languages /> {project.languages.join(' & ')}</>}
+            {project.team ? <><UsersRound /> Team project</> : <><UserRound /> Solo project</>}
           </span>
           <h3 id={`${project.slug}-title`}>{project.name}</h3>
           <p>{project.description}</p>

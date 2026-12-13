@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { CodeXml, Database, GraduationCap, Layers, BriefcaseBusiness, BookOpen } from 'lucide-react'
 import {
   SiReact, SiJavascript, SiHtml5, SiCss, SiMui, SiTailwindcss, SiNodedotjs, SiExpress,
-  SiPhp, SiPython, SiDjango, SiMongodb, SiMysql, SiGit, SiGithub,
+  SiPhp, SiMongodb, SiMysql, SiGit, SiGithub,
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 
@@ -13,7 +13,6 @@ const skills = [
   ]],
   [Layers, 'Backend', [
     [SiNodedotjs, 'Node.js'], [SiExpress, 'Express'], [SiPhp, 'PHP'],
-    [SiPython, 'Python'], [SiDjango, 'Django'],
   ]],
   [Database, 'Data & tools', [
     [SiMongodb, 'MongoDB'], [SiMysql, 'MySQL'], [SiGit, 'Git'],
@@ -28,11 +27,9 @@ const background = [
   ]],
   ['Education', GraduationCap, [
     ['Mar 2021 – Mar 2026', 'Bachelor’s in Computer Engineering', 'Gandaki College of Engineering and Science',
-      'I studied computer engineering in Pokhara and worked with my team to build CHAUTARI, a portal for community discussions.'],
+      'I studied computer engineering in Pokhara. My team and I built CHAUTARI for community discussions, JobBridge for job searches, and eMATADAN for online voting.'],
   ]],
   ['Training', BookOpen, [
-    ['2026', 'Django Full Stack Course', 'Code for Change Pokhara',
-      'I built database models, login flows, and forms with server-side validation.'],
     ['2025', '10-day React workshop', 'ITSNP, Skill Shikhsya & YCA',
       'I built small apps with reusable components and practiced managing form input with React hooks.'],
   ]],
