@@ -90,7 +90,7 @@ body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
   padding: 36px 0 80px;
 }
 .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
-.study h1 { font-size: clamp(42px, 4.4vw, 66px); letter-spacing: -.05em; margin-top: 8px; }
+.study h1 { font-size: clamp(42px, 4.4vw, 66px); letter-spacing: -.05em; margin-top: 8px; text-wrap: balance; }
 .study .summary p { font-size: clamp(20px, 2vw, 26px); letter-spacing: -.025em; line-height: 1.4; margin: 14px 0 26px; }
 .story section {
   display: grid;

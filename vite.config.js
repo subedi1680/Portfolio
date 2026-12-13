@@ -11,7 +11,7 @@ function studyPages() {
       const html = bundle['index.html'].source
       for (const [slug, study] of Object.entries(studies)) {
         const title = `${study.name} | Rajan Subedi`
-        const description = `${study.title}. A project case study by Rajan Subedi.`
+        const description = `${study.title}. ${study.team ? 'Built by Rajan Subedi and his team.' : 'A website by Rajan Subedi.'}`
         const source = html
           .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
           .replace(/(property="og:title" content=")[^"]+/, `$1${title}`)

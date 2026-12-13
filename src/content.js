@@ -8,6 +8,9 @@ import topics from './assets/projects/chautari-topics.webp'
 import election from './assets/projects/ematadan-home.webp'
 import ballot from './assets/projects/ematadan-ballot.webp'
 import results from './assets/projects/ematadan-results.webp'
+import nepali from './assets/projects/myagdi-home.webp'
+import services from './assets/projects/myagdi-services.webp'
+import access from './assets/projects/myagdi-access.webp'
 
 export const email = 'subedi1680@gmail.com'
 export const github = 'https://github.com/subedi1680'
@@ -18,6 +21,7 @@ export const projects = [
   {
     slug: 'jobbridge',
     ...studies.jobbridge,
+    repo: `${github}/JobBridge`,
     site: 'https://jobbridge-rajan.vercel.app/',
     description: 'A job board for openings across Nepal. Search by skill or location, compare salaries, and save roles to a private shortlist.',
     stack: ['React', 'Express', 'MongoDB', 'Redis'],
@@ -26,11 +30,12 @@ export const projects = [
       { image: role, title: 'Role details', alt: 'The Frontend Developer opening at Phewa Studio with salary, skills, and a save button.' },
       { image: saved, title: 'Saved roles', alt: 'A shortlist with bookmarked jobs in frontend development and product design.' },
     ],
-    details: 'The full hiring platform also helps candidates match their skills to job requirements, apply with a CV, and track each application.',
+    details: 'Our team built JobBridge to help candidates compare openings, match their skills to job requirements, apply with a CV, and track each application.',
   },
   {
     slug: 'chautari',
     ...studies.chautari,
+    repo: `${github}/CHAUTARI`,
     site: 'https://chautarii.vercel.app/',
     description: 'A community forum inspired by Nepal’s traditional gathering places. Browse conversations by topic, read replies, and react to posts.',
     stack: ['React', 'Node.js', 'MongoDB', 'Socket.IO'],
@@ -39,11 +44,12 @@ export const projects = [
       { image: thread, title: 'Threaded replies', alt: 'Asha asks about learning React and Hari replies with a story about a class timetable.' },
       { image: topics, title: 'Topic filter', alt: 'The Travel & Places feed with a liked post about sunrise spots in Pokhara.' },
     ],
-    details: 'My team at Gandaki College of Engineering and Science built CHAUTARI for local communities. The full app supports multimedia posts and real-time notifications.',
+    details: 'My team and I built CHAUTARI at Gandaki College of Engineering and Science. The full app supports multimedia posts and real-time notifications.',
   },
   {
     slug: 'ematadan',
     ...studies.ematadan,
+    repo: `${github}/eMATADAN`,
     site: 'https://ematadan.onrender.com/',
     description: 'An online voting app with a practice election. Manage the candidates, cast a ballot for club representative, and see how one vote changes the result.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
@@ -52,6 +58,20 @@ export const projects = [
       { image: ballot, title: 'Practice ballot', alt: 'A ballot for club representative with one of three candidates selected.' },
       { image: results, title: 'Election results', alt: 'A confirmed vote and a bar chart showing vote totals and percentages for each candidate.' },
     ],
-    details: 'Each visitor gets a private practice election. The app counts one vote per session and lets visitors reset the ballot to try another outcome.',
+    details: 'My team and I built eMATADAN for online elections. In this demo, each visitor gets a private practice ballot and can reset the election to try another outcome.',
+  },
+  {
+    slug: 'myagdi-jyotish-sewa',
+    ...studies['myagdi-jyotish-sewa'],
+    site: 'https://myagdi-jyotish-sewa.vercel.app/',
+    languages: ['Nepali', 'English'],
+    description: 'Visitors can compare birth chart readings, marriage consultations, and career guidance at a Pokhara astrology practice, then request a time through WhatsApp.',
+    stack: ['React', 'Vite', 'JavaScript', 'CSS'],
+    screens: [
+      { image: nepali, title: 'Nepali homepage', alt: 'Nepali introduction to the practice beside a gold-framed illustration of Ganesha.' },
+      { image: services, title: 'Consultations', alt: 'Illustrated cards for birth chart readings, marriage compatibility, and career guidance in English.' },
+      { image: access, title: 'Accessibility', alt: 'English homepage in dark mode with controls to pause animations and enlarge text.' },
+    ],
+    details: 'Each language has its own link. Visitors can switch languages and keep their preferences for dark mode, larger text, and motion.',
   },
 ]

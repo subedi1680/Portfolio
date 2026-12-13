@@ -12,7 +12,17 @@
 .work + .work { border-top: 1px solid var(--rule); }
 .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
 .work:nth-of-type(even) .gallery { order: 1; }
-.summary h3 { font-size: clamp(28px, 2.5vw, 36px); }
+.project-kind {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--violet);
+  font-size: 14px;
+  font-weight: 700;
+}
+.project-kind svg { width: 17px; height: 17px; }
+.summary h3 { font-size: clamp(28px, 2.5vw, 36px); text-wrap: balance; }
 .summary p { margin-block: 16px 20px; font-size: clamp(16px, 1.22vw, 18px); text-wrap: pretty; }
 .stack {
   display: flex;
@@ -43,6 +53,7 @@
 }
 .gallery[data-project="CHAUTARI"] { --mat: #dcefe6; }
 .gallery[data-project="eMATADAN"] { --mat: #fbe6dc; }
+.gallery[data-project="Myagdi Jyotish Sewa"] { --mat: #f5e9c9; }
 [data-theme="dark"] .gallery {
   background: color-mix(in srgb, var(--mat) 19%, var(--surface));
   color: #fff;

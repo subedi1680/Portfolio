@@ -79,8 +79,8 @@ export default function ProjectPreview({ project }) {
       {controls}
     </div>
     <Dialog open={open} onClose={() => setOpen(false)} onKeyDown={onKeyDown}
-      aria-labelledby={`${name}-detail`} fullWidth maxWidth="md" className="screen-dialog">
-      <DialogTitle id={`${name}-detail`}>
+      aria-labelledby={`${project.slug}-detail`} fullWidth maxWidth="md" className="screen-dialog">
+      <DialogTitle id={`${project.slug}-detail`}>
         {name}
         <IconButton color="inherit" aria-label="Close gallery" onClick={() => setOpen(false)}><X /></IconButton>
       </DialogTitle>
