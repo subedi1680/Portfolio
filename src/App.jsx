@@ -7,7 +7,7 @@ import About from './About'
 import Desk from './Desk'
 
 const MobileMenu = lazy(() => import('./MobileMenu'))
-const nav = [['Projects', '/#projects'], ['About', '/#about'], ['Experience', '/#experience']]
+const nav = [['Projects', '/#projects'], ['About', '/#about'], ['Education', '/#education']]
 const readTheme = () => document.documentElement.dataset.theme === 'dark'
 const serverTheme = () => false
 function subscribeTheme(update) {

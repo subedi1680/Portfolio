@@ -1,6 +1,6 @@
 # Rajan Subedi · Frontend developer
 
-[**Visit the portfolio**](https://www.subedirajan.com.np/) · [Selected projects](https://www.subedirajan.com.np/#projects) · [Experience and education](https://www.subedirajan.com.np/#experience)
+[**Visit the portfolio**](https://www.subedirajan.com.np/) · [Selected projects](https://www.subedirajan.com.np/#projects) · [Education and training](https://www.subedirajan.com.np/#education)
 
 ![React](https://img.shields.io/badge/React-252943?logo=react&logoColor=white) ![Material UI](https://img.shields.io/badge/Material%20UI-252943?logo=mui&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-252943?logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-252943?logo=vite&logoColor=white)
 

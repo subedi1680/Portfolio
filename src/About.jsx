@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { CodeXml, Database, GraduationCap, Layers, BriefcaseBusiness, BookOpen } from 'lucide-react'
+import { CodeXml, Database, GraduationCap, Layers, BookOpen } from 'lucide-react'
 import {
   SiReact, SiJavascript, SiHtml5, SiCss, SiMui, SiTailwindcss, SiNodedotjs, SiExpress,
   SiPhp, SiMongodb, SiMysql, SiGit, SiGithub,
@@ -21,10 +21,6 @@ const skills = [
 ]
 
 const background = [
-  ['Experience', BriefcaseBusiness, [
-    ['Sep 2023 – Jun 2026', 'IELTS Invigilator · Part-time', 'IDP Education Nepal',
-      'I checked candidate identities and test materials and supervised IELTS sessions in Pokhara.'],
-  ]],
   ['Education', GraduationCap, [
     ['Mar 2021 – Mar 2026', 'Bachelor’s in Computer Engineering', 'Gandaki College of Engineering and Science',
       'I studied computer engineering in Pokhara. My team and I built CHAUTARI for community discussions, JobBridge for job searches, and eMATADAN for online voting.'],
@@ -50,7 +46,7 @@ export default function About() {
         </article>)}
       </div>
     </section>
-    <div className="wrap" id="experience">
+    <div className="wrap" id="education">
       {background.map(([heading, Icon, entries]) => (
         <section key={heading} aria-labelledby={heading + "-title"}>
           <h2 id={heading + "-title"}>
