@@ -138,7 +138,15 @@ footer a:hover { color:var(--mint); }
   .socials span { order:1; width:100%; text-align:center; }
 }
 @media(max-width:650px) {
+  :root { --nav-height:66px; }
+  p { line-height:1.65; }
+  .hero { padding-top:clamp(30px,5svh,48px); }
+  .hero p { font-size:clamp(16px,4.5vw,18px); margin:15px auto 22px; }
+  .desk { margin-block:30px 18px; width:105%; left:-2.5%; }
+  .bio { padding:44px 6% 110px; }
+  .bio p { line-height:1.7; text-wrap:pretty; }
   .skills { max-width:430px; }
+  .skills article { padding:26px 18px; }
 }
 @media(max-width:535px) {
   .hero h1 { font-size:clamp(38px,11.2vw,53px); }
@@ -146,5 +154,7 @@ footer a:hover { color:var(--mint); }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto; }
+  .desk.ready canvas { opacity:0; }
+  .desk.ready .fallback { opacity:1; translate:none!important; }
   *,*::before,*::after { animation:none!important; transition:none!important; }
 }

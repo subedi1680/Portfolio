@@ -65,6 +65,7 @@ export const projects = [
     ...studies.ematadan,
     repo: `${github}/eMATADAN`,
     site: 'https://ematadan.onrender.com/',
+    launch: '/demos/ematadan/',
     description: 'An online voting app with a practice election. Manage the candidates, cast a ballot for club representative, and see how one vote changes the result.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     screens: [

@@ -112,6 +112,13 @@ body .to-top.MuiIconButton-root:hover { transform: translateY(-3px); }
   .timeline strong, .timeline p { font-size: 15px; }
 }
 @media (max-width: 760px) {
+  .study h1 { font-size: clamp(34px, 9vw, 42px); }
+  .study-intro { padding-block: 20px 32px; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .study .summary p { font-size: 18px; margin-block: 12px 18px; }
+  .story section { padding-block: 24px; gap: 10px; }
+  .summary .text-link { margin-top: 4px; min-height: 44px; }
+  #experience { padding-block: 48px 110px; gap: 26px; }
+  #experience section + section { padding-top: 26px; }
   .study { padding-bottom: 150px; }
   .next-study { font-size: 16px; }
   .skills li { font-size: 14px; }

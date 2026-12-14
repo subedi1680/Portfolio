@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Button, CssBaseline, IconButton, Menu, MenuItem, ThemeProvider, createTheme, useScrollTrigger } from '@mui/material'
+import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { Button, CssBaseline, IconButton, ThemeProvider, createTheme, useScrollTrigger } from '@mui/material'
 import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Download, Menu as MenuIcon, Moon, Sun } from 'lucide-react'
 import { email, github, linkedin, projects, resume } from './content'
 import Projects, { CaseStudy } from './Projects'
 import About from './About'
 import Desk from './Desk'
 
+const MobileMenu = lazy(() => import('./MobileMenu'))
 const nav = [['Projects', '/#projects'], ['About', '/#about'], ['Experience', '/#experience']]
 const readTheme = () => document.documentElement.dataset.theme === 'dark'
 const serverTheme = () => false
@@ -16,7 +17,7 @@ function subscribeTheme(update) {
 }
 
 function Header({ dark, toggle }) {
-  const [anchor, setAnchor] = useState(null)
+  const [anchor, setAnchor] = useState()
   const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 12 })
   return <header className={scrolled ? 'scrolled' : ''}>
     <div className="bar wrap">
@@ -34,10 +35,9 @@ function Header({ dark, toggle }) {
         <Button variant="outlined" className="hello" href="#contact">Say hello</Button>
         <IconButton className="mobile" aria-label="Open navigation" aria-haspopup="menu" aria-expanded={Boolean(anchor)}
           onClick={event => setAnchor(event.currentTarget)} color="inherit"><MenuIcon /></IconButton>
-        <Menu disableScrollLock open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)}>
-          {nav.map(([label, url]) => <MenuItem key={url} component="a" href={url} onClick={() => setAnchor(null)}>{label}</MenuItem>)}
-          <MenuItem component="a" href={resume} download onClick={() => setAnchor(null)}>Download résumé</MenuItem>
-        </Menu>
+        {anchor !== undefined && <Suspense fallback={null}>
+          <MobileMenu anchor={anchor} links={nav} close={() => setAnchor(null)} />
+        </Suspense>}
       </nav>
     </div>
   </header>

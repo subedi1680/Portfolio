@@ -1,7 +1,30 @@
-import { useRef, useState } from 'react'
-import { Button, Dialog, DialogTitle, DialogContent, IconButton, useMediaQuery } from '@mui/material'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X, ZoomIn } from 'lucide-react'
+import { lazy, Suspense, useRef, useState } from 'react'
+import { IconButton, useMediaQuery } from '@mui/material'
+import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 import './previews.css'
+
+const GalleryDialog = lazy(() => import('./GalleryDialog'))
+const originals = import.meta.glob('./assets/projects/*.webp', { eager: true, import: 'default' })
+const compact = import.meta.glob('./assets/projects/compact/*.webp', { eager: true, import: 'default' })
+const previews = new Map(Object.entries(originals).map(([file, url]) =>
+  [url, compact[file.replace('/projects/', '/projects/compact/')]]))
+
+// Keep the last loaded image in place until the requested slide can crossfade in.
+function Slides({ screens, index, priority, full }) {
+  const [loaded, setLoaded] = useState([])
+  const [last, setLast] = useState(index)
+  const shown = loaded.includes(index) ? index : last
+  if (shown !== last) setLast(shown)
+  return screens.map(({ image, alt }, i) => {
+    if (i !== index && i !== shown && !loaded.includes(i)) return null
+    const small = !full && previews.get(image)
+    return <img key={image} src={image} alt={alt} width="1800" height="1260"
+      srcSet={small ? `${small} 860w, ${image} 1800w` : undefined}
+      sizes={small ? '(max-width: 650px) 88vw, (max-width: 950px) 600px, min(46vw, 590px)' : undefined}
+      loading={priority || full || i !== shown ? 'eager' : 'lazy'} decoding="async"
+      aria-hidden={i !== shown} onLoad={() => setLoaded(ids => ids.includes(i) ? ids : [...ids, i])} />
+  })
+}
 
 // Measure the stationary button so the tilted image never changes its own hit area.
 function tiltScreen({ currentTarget, pointerType, clientX, clientY }) {
@@ -19,7 +42,7 @@ function resetScreen(event) {
 export default function ProjectPreview({ project, priority = false }) {
   const { name, screens } = project
   const [index, setIndex] = useState(0)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState()
   const trigger = useRef(null)
   const touch = useRef(null)
   const current = screens[index]
@@ -54,11 +77,6 @@ export default function ProjectPreview({ project, priority = false }) {
     },
   }
 
-  const images = screens.map((screen, i) => (
-    <img key={screen.image} src={screen.image} alt={screen.alt} width="1800" height="1260"
-      loading={priority && i === 0 ? 'eager' : 'lazy'} decoding="async" aria-hidden={i !== index} />
-  ))
-
   const controls = <div className="screen-controls">
     <span aria-live="polite" aria-atomic="true">
       <span className="screen-count">{index + 1} / {screens.length}</span>
@@ -79,30 +97,18 @@ export default function ProjectPreview({ project, priority = false }) {
         onPointerMove={canTilt ? tiltScreen : undefined}
         onPointerLeave={resetScreen} onPointerCancel={resetScreen}>
         <span className="screen-plane">
-          {images}
+          <Slides screens={screens} index={index} priority={priority} />
           <span className="expand"><Expand size={17} /></span>
         </span>
       </button>
       {controls}
     </div>
-    <Dialog open={open} onClose={() => setOpen(false)} onKeyDown={onKeyDown}
-      slotProps={{ transition: { onExited: () => trigger.current?.focus({ preventScroll: true }) } }}
-      aria-labelledby={`${project.slug}-detail`} fullWidth maxWidth="md" className="screen-dialog">
-      <DialogTitle id={`${project.slug}-detail`}>
-        {name}
-        <IconButton autoFocus color="inherit" aria-label="Close gallery" onClick={() => setOpen(false)}><X /></IconButton>
-      </DialogTitle>
-      <DialogContent>
-        <a className="full-shot" href={current.image} target="_blank" rel="noopener noreferrer"
-          aria-label={`Open ${current.title} screenshot at full resolution`} {...swipe}>
-          {images}
-          <span className="expand"><ZoomIn size={18} /></span>
-        </a>
-        {controls}
-        <p>{project.details}</p>
-        <Button href={project.site} target="_blank" rel="noopener noreferrer" variant="contained"
-          endIcon={<ArrowUpRight />}>View live site</Button>
-      </DialogContent>
-    </Dialog>
+    {open !== undefined && <Suspense fallback={null}>
+      <GalleryDialog open={open} onClose={() => setOpen(false)} onKeyDown={onKeyDown}
+        restoreFocus={() => trigger.current?.focus({ preventScroll: true })}
+        project={project} current={current} swipe={swipe} controls={controls}>
+        <Slides screens={screens} index={index} full />
+      </GalleryDialog>
+    </Suspense>}
   </>
 }

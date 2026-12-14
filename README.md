@@ -1,16 +1,50 @@
-# React + Vite
+# Rajan Subedi · Frontend developer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[**Visit the portfolio**](https://www.subedirajan.com.np/) · [Selected projects](https://www.subedirajan.com.np/#projects) · [Experience and education](https://www.subedirajan.com.np/#experience)
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-252943?logo=react&logoColor=white) ![Material UI](https://img.shields.io/badge/Material%20UI-252943?logo=mui&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-252943?logo=threedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-252943?logo=vite&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[![Homepage with an interactive desk illustration](docs/screenshots/home.png)](https://www.subedirajan.com.np/)
 
-## React Compiler
+## Project gallery
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Case study | Live site | Source |
+| --- | --- | --- |
+| [Myagdi Jyotish Sewa](https://www.subedirajan.com.np/projects/myagdi-jyotish-sewa/) | [Browse consultations](https://myagdi-jyotish-sewa.vercel.app/) | [GitHub](https://github.com/subedi1680/myagdi-jyotish-sewa) |
+| [JobBridge](https://www.subedirajan.com.np/projects/jobbridge/) | [Explore roles](https://jobbridge-rajan.vercel.app/) | [GitHub](https://github.com/subedi1680/JobBridge) |
+| [CHAUTARI](https://www.subedirajan.com.np/projects/chautari/) | [Read discussions](https://chautarii.vercel.app/) | [GitHub](https://github.com/subedi1680/CHAUTARI) |
+| [eMATADAN](https://www.subedirajan.com.np/projects/ematadan/) | [Try a practice ballot](https://www.subedirajan.com.np/demos/ematadan/) | [GitHub](https://github.com/subedi1680/eMATADAN) |
 
-## Expanding the ESLint configuration
+The three team demos use fictional data. Their free servers may need about a minute to start.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+<details>
+<summary>Mobile preview</summary>
+
+![Phone view with navigation, the desk and the first project](docs/screenshots/mobile.png)
+
+</details>
+
+## Local development
+
+Use Node.js 22.12 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Edit project links and screenshots in `src/content.js` and case studies in `src/studies.js`. Pair each 1800 × 1260 WebP in `src/assets/projects/` with an 860 × 602 version of the same name in `compact/`. Galleries support swiping, arrow keys and full-resolution viewing.
+
+The hero starts with a still render. Moving a fine pointer over the visible hero loads the Three.js scene on demand. Reduced motion, touch-only input and data saver keep the lightweight version.
+
+## Verify and publish
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The build prerenders the homepage and case studies with metadata, structured data, [sitemap.xml](https://www.subedirajan.com.np/sitemap.xml) and robots.txt. The eMATADAN startup page stays outside the sitemap.
+
+After checking the build, `npm run deploy` publishes the current `dist/` to the GitHub Pages branch. The public domain comes from `public/CNAME`.

@@ -12,7 +12,7 @@ function ProjectLinks({ project }) {
       {project.stack.map(tool => <li key={tool}>{tool}</li>)}
     </ul>
     <div className="actions">
-      <Button variant="contained" href={project.site} target="_blank" rel="noopener noreferrer"
+      <Button variant="contained" href={project.launch ?? project.site} target="_blank" rel="noopener noreferrer"
         aria-label={`View ${project.name} live site`} endIcon={<ArrowUpRight />}>View live site</Button>
       {project.repo && <Button href={project.repo} target="_blank" rel="noopener noreferrer"
         color="inherit" aria-label={`View ${project.name} on GitHub`} startIcon={<CodeXml />}>GitHub</Button>}
@@ -39,7 +39,7 @@ export function CaseStudy({ project }) {
       <section><h2>{project.decision}</h2><p>{project.challenge}</p></section>
       <section><h2>Try it yourself</h2>
         <div><p>{project.result}</p>
-          <a className="text-link" href={project.site} target="_blank" rel="noopener noreferrer">Open {project.name} <ArrowUpRight /></a>
+          <a className="text-link" href={project.launch ?? project.site} target="_blank" rel="noopener noreferrer">Open {project.name} <ArrowUpRight /></a>
         </div>
       </section>
       <a className="text-link next-study" href={`/projects/${next.slug}/`}>Next project · {next.name} <ArrowRight /></a>

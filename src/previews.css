@@ -174,18 +174,29 @@
   .summary p { margin-block: 10px 16px; }
 }
 @media (max-width: 650px) {
-  #projects { padding-block: 54px 64px; }
-  #projects > p { font-size: 16px; }
-  .work { padding-block: 36px; }
-  .gallery { --inset: 14px; border-radius: 18px; }
+  #projects { padding-block: 40px 48px; }
+  #projects > p { font-size: 16px; margin-top: 12px; }
+  .work, .work:nth-of-type(even) { padding-block: 28px; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .summary h3 { font-size: clamp(24px, 7.2vw, 30px); }
+  .summary p { margin-block: 8px 14px; }
+  .summary .actions { margin-top: 18px; }
+  .gallery { --inset: clamp(8px, 2.4vw, 12px); margin-inline: -3vw; border-radius: 16px; }
   .screen, .full-shot { border-radius: 8px; }
-  .screen-controls { font-size: 13px; min-height: 56px; }
-  .screen-count { margin-right: 9px; }
+  .screen-controls { font-size: 13px; min-height: 58px; }
+  .screen-controls > span { display: flex; align-items: center; gap: 10px; padding-left: 4px; }
+  .screen-controls .MuiIconButton-root { width: 44px; height: 44px; }
+  .screen-count { margin: 0; white-space: nowrap; }
   .expand { width: 30px; height: 30px; bottom: 6px; right: 6px; }
   .screen .expand { right: -6px; bottom: -6px; }
   .stack { gap: 6px; }
   .stack li { font-size: 12px; padding: 5px 8px; }
   .summary .MuiButton-root { font-size: 14px; padding-inline: 14px; }
-  .screen-dialog .MuiDialog-paper { width: calc(100% - 24px); margin: 12px; }
-  .screen-dialog .MuiDialogContent-root, .screen-dialog .MuiDialogTitle-root { padding-inline: 14px; }
+  .screen-dialog .MuiDialog-paper { width: calc(100% - 16px); margin: 8px; }
+  .screen-dialog .MuiDialogContent-root, .screen-dialog .MuiDialogTitle-root { padding-inline: 10px; }
+  .screen-dialog .MuiDialogTitle-root { font-size: clamp(17px, 5vw, 21px); }
+  .screen-dialog p { padding-inline: 4px; font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .screen-controls > span { flex-direction: column; align-items: flex-start; gap: 0; }
+  .summary .MuiButton-root { padding-inline: 11px; }
 }

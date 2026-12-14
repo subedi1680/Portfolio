@@ -89,16 +89,20 @@ export function buildDesk(canvas, pointer, motion) {
   }
   for (let i=0;i<5;i++) block(pc,0x574591,2.025,1.33,.16-i*.137,.034,.67,.058,.015)
 
-  // Split keycaps share geometry to keep the scene light.
+  // Batch the 32 keycaps into one draw call.
   const keys = group(scene,-.36,0,2.06)
   keys.rotation.y=-.10
   block(keys,0x8e76d8,0,.115,0,4.1,.215,1.05,.09)
   block(keys,shell,0,.21,0,4.06,.12,1,.06)
   const cap = new RoundedBoxGeometry(.266,.14,.239,2,.041)
+  const caps = add(keys, new T.InstancedMesh(cap, material(0xffffff), 32))
+  let key = 0
   for(let row=0;row<3;row++) {
     for(let i=0;i<13;i++) {
       if(row===2 && i>2 && i<10) continue
-      mesh(keys,cap,i===0 || i===12 ? purple : (i+row)%5===0 ? 0xb49cf9 : 0xf7f4ff,(i-6)*.297,.32,(row-1)*.29)
+      const color = i===0 || i===12 ? purple : (i+row)%5===0 ? 0xb49cf9 : 0xf7f4ff
+      caps.setMatrixAt(key, new T.Matrix4().makeTranslation((i-6)*.297,.32,(row-1)*.29))
+      caps.setColorAt(key++, new T.Color(color))
     }
   }
   block(keys,0xbca6ff,0,.32,.29,2.04,.14,.24,.05)
@@ -208,7 +212,9 @@ export function buildDesk(canvas, pointer, motion) {
     renderer.render(scene,camera)
   }
   function tick(time) {
-    render(time)
+    // Let the monitor settle at full speed before reducing idle GPU work.
+    const moving = turn.distanceToSquared(pointer) > .00001
+    if (motion.matches || time - last >= 1000 / (moving ? 60 : 30) - 1) render(time)
     if (!motion.matches && visible) frame = requestAnimationFrame(tick)
   }
   function update() {
@@ -225,7 +231,7 @@ export function buildDesk(canvas, pointer, motion) {
   }
   const observer=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; update() })
   const resize=new ResizeObserver(()=>{
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
     renderer.setSize(host.clientWidth,host.clientHeight,false)
     render(performance.now())
     host.classList.add('ready')
@@ -238,6 +244,7 @@ export function buildDesk(canvas, pointer, motion) {
     resize.disconnect()
     observer.disconnect()
     cancelAnimationFrame(frame)
+    caps.dispose()
     scene.traverse(obj=>{ obj.geometry?.dispose(); obj.material?.dispose() })
     shadowMap.dispose()
     renderer.dispose()
