@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Opening eMATADAN · Rajan Subedi</title>
+  <link rel="icon" href="/mark.svg">
+  <style>
+    body { margin:0; background:#fff; color:#191c38; font:1rem/1.6 system-ui,sans-serif }
+    body.dark { background:#121324; color:#f6f5ff }
+    main { display:grid; justify-items:center; align-content:center; min-height:100svh; width:min(88%,26rem); margin:auto; text-align:center }
+    img { width:12rem; max-width:75% }
+    h1 { font-size:clamp(1.6rem,6vw,2rem); letter-spacing:-.04em; margin:1rem 0 .5rem }
+    p { margin:0 0 1.5rem; opacity:.85; text-wrap:balance }
+    a { color:inherit; padding:.7rem; font-weight:600; text-underline-offset:.25rem }
+    #direct { color:white; background:#7040ed; border-radius:3rem; text-decoration:none; padding-inline:1.4rem }
+    @media (prefers-reduced-motion:no-preference) {
+      main[aria-busy=true] img { animation:float 2s ease-in-out infinite alternate }
+      @keyframes float { to { transform:translateY(-.5rem) } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/desk.svg" alt="">
+    <div role="status">
+      <h1>Opening eMATADAN…</h1>
+      <p>The practice election runs on a free server. It can take about a minute to wake up.</p>
+    </div>
+    <a id="direct" href="https://ematadan.onrender.com/">Open demo directly ↗</a>
+    <a href="/#eMATADAN">Back to projects</a>
+  </main>
+  <script>
+    try { document.body.classList.toggle('dark', localStorage.getItem('portfolioTheme') === 'dark') } catch {}
+    const main = document.querySelector('main')
+    const dest = document.querySelector('#direct').href
+    // A fresh request for the app's own illustration wakes PHP hosting without
+    // creating a voting session or needing cross-origin access to voter data.
+    const probe = new Image()
+    main.setAttribute('aria-busy','true')
+    const timeout = setTimeout(failed, 75000)
+    function failed() {
+      clearTimeout(timeout)
+      probe.onload = probe.onerror = null
+      document.querySelector('h1').textContent = 'Still waiting for eMATADAN'
+      document.querySelector('p').textContent = 'We couldn’t confirm the server is ready. Try opening the demo directly or come back in a moment.'
+      main.setAttribute('aria-busy','false')
+    }
+    probe.onload = () => {
+      clearTimeout(timeout)
+      location.replace(dest)
+    }
+    probe.onerror = failed
+    probe.src = dest + 'vote.svg?start=' + Date.now()
+  </script>
+</body>
+</html>
