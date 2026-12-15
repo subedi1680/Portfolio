@@ -10,6 +10,8 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const person = {
   '@type': 'Person', '@id': home + '#rajan', name: 'Rajan Subedi', url: home,
   jobTitle: 'Frontend Developer', sameAs: [github, linkedin],
+  knowsAbout: ['React', 'JavaScript', 'HTML', 'CSS', 'Responsive web design', 'Node.js'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Gandaki College of Engineering and Science' },
   homeLocation: { '@type': 'City', name: 'Pokhara', containedInPlace: { '@type': 'Country', name: 'Nepal' } },
 }
 const website = {
@@ -21,7 +23,7 @@ function metadata(project, url) {
   const title = project ? `${project.name} – ${project.subject} | Rajan Subedi`
     : 'Rajan Subedi – Frontend Developer in Pokhara, Nepal'
   const description = project?.description ??
-    'Explore Rajan Subedi’s React and JavaScript projects, live demos, and case studies. Frontend developer based in Pokhara, Nepal.'
+    'Rajan Subedi is a frontend developer in Pokhara, Nepal. Explore React and JavaScript projects including Myagdi Jyotish Sewa, JobBridge, CHAUTARI and eMATADAN.'
   const image = absolute((project?.slug ?? 'portfolio') + '-preview.png')
   const alt = project ? project.name + ' screenshot and case study by Rajan Subedi.'
     : 'Rajan Subedi, frontend developer in Pokhara, with an illustrated 3D desk.'
@@ -34,6 +36,8 @@ function metadata(project, url) {
   if (project) {
     page.mainEntity = {
       '@type': 'CreativeWork', name: project.name, url: project.site, description,
+      '@id': url + '#project', keywords: project.stack,
+      hasPart: { '@type': 'SoftwareSourceCode', codeRepository: project.repo },
       image: project.screens.map(screen => absolute(screen.image)),
       [project.team ? 'contributor' : 'creator']: { '@id': person['@id'] },
     }
@@ -43,6 +47,11 @@ function metadata(project, url) {
         { '@type': 'ListItem', position: 2, name: project.name, item: url },
       ],
     }
+  } else {
+    page.hasPart = projects.map(({ slug, name, description }) => {
+      const url = absolute('projects/' + slug + '/')
+      return { '@type': 'WebPage', '@id': url + '#page', name, url, description }
+    })
   }
   const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, person, page] })
     .replaceAll('<', '\\u003c')
@@ -76,7 +85,10 @@ for (const project of [null, ...projects]) {
     .replace(/<title>.*?<\/title>/, () => metadata(project, url))
     .replace('</head>', () => styles + '\n  </head>')
     .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
-  if (!output.includes('<h1') || !output.includes('rel="canonical"')) throw new Error('Incomplete page ' + path)
+  if (!output.includes('<h1') || !output.includes('rel="canonical"') || output.includes('noindex')) throw new Error('Incomplete page ' + path)
+  if (!project) for (const { slug } of projects) {
+    if (!output.includes(`href="/projects/${slug}/"`)) throw new Error('Missing crawlable link to ' + slug)
+  }
   const dir = join('dist', path)
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, 'index.html'), output)
